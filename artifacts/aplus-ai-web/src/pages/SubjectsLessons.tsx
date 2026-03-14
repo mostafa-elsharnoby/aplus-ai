@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
-import { BookOpen, Play, ChevronDown, Volume2, Bookmark, Clock, CheckCircle, ChevronRight, HelpCircle, Zap, MessageSquare, ArrowLeft, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { BookOpen, Play, ChevronDown, Volume2, Bookmark, Clock, CheckCircle, ChevronRight, HelpCircle, Zap, MessageSquare, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -198,7 +198,6 @@ export default function SubjectsLessons() {
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({ "Section 1: Fractions": true });
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showDetail, setShowDetail] = useState(false);
-  const [panelCollapsed, setPanelCollapsed] = useState(false);
   const { toast } = useToast();
 
   const sections = subjectSections[activeSubject] || [];
@@ -226,11 +225,10 @@ export default function SubjectsLessons() {
     <Layout title="Subjects & Lessons" subtitle="Choose a subject to start learning" noScroll>
       <div className="flex h-full overflow-hidden relative">
         <div className={cn(
-          "lg:border-r border-border/60 bg-card/50 flex flex-col h-full overflow-y-auto custom-scrollbar shadow-[4px_0_24px_rgba(0,0,0,0.01)] lg:shrink-0 transition-all duration-300",
-          panelCollapsed ? "lg:w-0 lg:overflow-hidden lg:border-r-0" : "lg:w-[400px]",
+          "lg:w-[400px] lg:border-r border-border/60 bg-card/50 flex flex-col h-full overflow-y-auto custom-scrollbar shadow-[4px_0_24px_rgba(0,0,0,0.01)] lg:shrink-0",
           showDetail ? "hidden lg:flex" : "w-full pb-safe-nav lg:pb-0"
         )}>
-          <div className={cn("p-6 space-y-3", panelCollapsed && "lg:hidden")}>
+          <div className="p-6 space-y-3">
             {subjects.map((subj) => {
               const isActive = activeSubject === subj.name;
               return (
@@ -328,18 +326,6 @@ export default function SubjectsLessons() {
             })}
           </div>
         </div>
-
-        <button
-          onClick={() => setPanelCollapsed(!panelCollapsed)}
-          className="hidden lg:flex items-center justify-center w-5 hover:w-6 shrink-0 bg-border/30 hover:bg-border/60 transition-all duration-200 cursor-pointer group z-10"
-          title={panelCollapsed ? "Show subjects" : "Hide subjects"}
-        >
-          {panelCollapsed ? (
-            <PanelLeftOpen className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
-          ) : (
-            <PanelLeftClose className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
-          )}
-        </button>
 
         <div className={cn(
           "flex-1 p-4 lg:p-8 overflow-y-auto custom-scrollbar space-y-6 pb-24 lg:pb-24",

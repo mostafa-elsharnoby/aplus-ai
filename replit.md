@@ -102,7 +102,8 @@ A+ AI educational platform demo website — a frontend-only React + Vite app at 
 - **Stack**: React 19, Vite 7, Tailwind CSS v4, wouter (routing), framer-motion (animations)
 - **Brand**: Primary purple #7C3AED, secondary #A855F7, background #F8F7FC
 - **6 Pages**: Subjects & Lessons (`/`), Question Bank (`/questions`), Tutor Helper (`/tutor`), Dashboard (`/dashboard`), Community (`/community`), Profile (`/profile`)
-- **Shared Components**: `src/components/Sidebar.tsx` (persistent nav), `src/components/Layout.tsx` (page shell with animated headers)
+- **Navigation**: `src/components/TopNav.tsx` (desktop top bar with logo, nav tabs, XP/streak/avatar), `src/components/BottomNav.tsx` (mobile bottom nav)
+- **Layout**: `src/components/Layout.tsx` (page shell: TopNav on desktop, BottomNav on mobile, page title sub-header)
 - **Key Files**: `src/App.tsx` (routing), `src/index.css` (Tailwind v4 theme variables)
 - **Logo**: `public/images/aplus-logo.png`
 
