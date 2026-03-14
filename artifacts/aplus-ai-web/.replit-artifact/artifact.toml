@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "A+ AI"
+version = "1.0.0"
+id = "artifacts/aplus-ai-web"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 19653
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/aplus-ai-web run dev"
+
+[services.env]
+PORT = "19653"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/aplus-ai-web", "run", "build"]
+publicDir = "artifacts/aplus-ai-web/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

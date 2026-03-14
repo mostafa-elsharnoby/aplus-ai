@@ -94,3 +94,18 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+### `artifacts/aplus-ai-web` (`@workspace/aplus-ai-web`)
+
+A+ AI educational platform demo website — a frontend-only React + Vite app at preview path `/`. No backend; all data is hardcoded demo content.
+
+- **Stack**: React 19, Vite 7, Tailwind CSS v4, wouter (routing), framer-motion (animations)
+- **Brand**: Primary purple #7C3AED, secondary #A855F7, background #F8F7FC
+- **6 Pages**: Subjects & Lessons (`/`), Question Bank (`/questions`), Tutor Helper (`/tutor`), Dashboard (`/dashboard`), Community (`/community`), Profile (`/profile`)
+- **Shared Components**: `src/components/Sidebar.tsx` (persistent nav), `src/components/Layout.tsx` (page shell with animated headers)
+- **Key Files**: `src/App.tsx` (routing), `src/index.css` (Tailwind v4 theme variables)
+- **Logo**: `public/images/aplus-logo.png`
+
+### `artifacts/mockup-sandbox` (`@workspace/mockup-sandbox`)
+
+Canvas mockup sandbox for A+ AI design mockups at preview path `/__mockup`. Used for prototyping UI components on the canvas board. Contains original mockup designs in `src/components/mockups/aplus-ai/`.

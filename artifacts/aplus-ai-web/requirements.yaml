@@ -1,0 +1,9 @@
+packages:
+  "framer-motion": "For smooth page transitions and interactive micro-animations"
+  "clsx": "For conditional class names in components"
+  "tailwind-merge": "For merging Tailwind utility classes safely"
+images: []
+notes:
+  - "Frontend only demo. No real backend."
+  - "All data is hardcoded for immediate interaction."
+  - "Uses Framer Motion for premium visual depth and animations."
