@@ -228,7 +228,7 @@ export default function SubjectsLessons() {
         <div className={cn(
           "lg:border-r border-border/60 bg-card/50 flex flex-col h-full overflow-y-auto custom-scrollbar shadow-[4px_0_24px_rgba(0,0,0,0.01)] lg:shrink-0 transition-all duration-300",
           panelCollapsed ? "lg:w-0 lg:overflow-hidden lg:border-r-0" : "lg:w-[400px]",
-          showDetail ? "hidden lg:flex" : "w-full pb-24 lg:pb-0"
+          showDetail ? "hidden lg:flex" : "w-full pb-safe-nav lg:pb-0"
         )}>
           <div className={cn("p-6 space-y-3", panelCollapsed && "lg:hidden")}>
             {subjects.map((subj) => {
