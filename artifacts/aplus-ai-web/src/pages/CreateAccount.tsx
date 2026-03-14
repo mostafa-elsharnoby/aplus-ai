@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { 
   ArrowLeft, ArrowRight, GraduationCap, Users, Check,
   Calculator, Beaker, BookText, Globe, Monitor, Palette,
-  BookOpen, MapPin, Mail, Lock, User, Eye, EyeOff, Sparkles
+  BookOpen, MapPin, Mail, Lock, User, Eye, EyeOff
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -455,8 +455,8 @@ export default function CreateAccount() {
             >
               {step === TOTAL_STEPS - 1 ? (
                 <>
-                  <Sparkles className="w-4 h-4" />
                   Let's Start Learning
+                  <ArrowRight className="w-4 h-4" />
                 </>
               ) : (
                 <>
