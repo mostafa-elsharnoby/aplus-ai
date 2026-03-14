@@ -143,7 +143,7 @@ export function QuizMode() {
 
                 <div className="space-y-2">
                   {leaderboard.map((entry) => (
-                    <div key={entry.rank} className={`flex items-center gap-3 p-3 rounded-xl ${entry.rank <= 3 ? "" : ""}`}
+                    <div key={entry.rank} className="flex items-center gap-3 p-3 rounded-xl"
                       style={{ background: entry.name === "Ahmed H." ? "#F5F3FF" : entry.rank <= 3 ? "#FFFBEB" : "transparent" }}>
                       <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
                         style={{

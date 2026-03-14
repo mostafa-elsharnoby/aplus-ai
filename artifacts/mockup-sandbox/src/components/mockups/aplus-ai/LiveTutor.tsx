@@ -57,7 +57,7 @@ export function LiveTutor() {
                       style={{ background: msg.speaker === "ai" ? "linear-gradient(135deg, #7C3AED, #A855F7)" : "#F5F3FF", color: msg.speaker === "ai" ? "white" : "#7C3AED" }}>
                       {msg.speaker === "ai" ? "AI" : "AH"}
                     </div>
-                    <div className={`px-4 py-3 rounded-2xl max-w-[80%] ${msg.type === "formula" ? "" : ""}`}
+                    <div className="px-4 py-3 rounded-2xl max-w-[80%]"
                       style={{
                         background: msg.speaker === "ai" ? (msg.type === "formula" ? "#F5F3FF" : "#F8FAFC") : "linear-gradient(135deg, #7C3AED, #A855F7)",
                         color: msg.speaker === "student" ? "white" : "#0F172A",

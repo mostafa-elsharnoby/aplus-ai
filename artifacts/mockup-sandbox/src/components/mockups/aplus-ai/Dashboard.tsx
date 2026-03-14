@@ -1,4 +1,4 @@
-import { BookOpen, Play, ChevronRight, ChevronDown, Volume2, Bookmark, Clock, CheckCircle } from "lucide-react";
+import { BookOpen, Play, ChevronDown, Volume2, Bookmark, Clock, CheckCircle } from "lucide-react";
 import { Sidebar } from "./_shared/Sidebar";
 
 const subjects = [
@@ -56,7 +56,9 @@ export function Dashboard() {
                         <div className="h-1.5 rounded-full" style={{ width: `${subj.progress}%`, background: subj.color }} />
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 flex-shrink-0" style={{ color: "#94A3B8" }} />
+                    <button className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white flex-shrink-0" style={{ background: subj.color }}>
+                      Continue
+                    </button>
                   </div>
 
                   {idx === 0 && (
