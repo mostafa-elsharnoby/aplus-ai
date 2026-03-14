@@ -8,6 +8,23 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+interface SignupData {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  role: string;
+  grade: string;
+  curriculum: string;
+  subjects: string[];
+  parentEmail: string;
+}
+
+interface StepProps {
+  data: SignupData;
+  setData: (d: SignupData) => void;
+}
+
 const TOTAL_STEPS = 5;
 
 const stepLabels = ["Account", "Role", "Grade", "Curriculum", "Subjects"];
@@ -49,7 +66,7 @@ const slideVariants = {
   exit: (direction: number) => ({ x: direction > 0 ? -200 : 200, opacity: 0 }),
 };
 
-function StepAccountDetails({ data, setData }: { data: any; setData: (d: any) => void }) {
+function StepAccountDetails({ data, setData }: StepProps) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -127,7 +144,7 @@ function StepAccountDetails({ data, setData }: { data: any; setData: (d: any) =>
   );
 }
 
-function StepSelectRole({ data, setData }: { data: any; setData: (d: any) => void }) {
+function StepSelectRole({ data, setData }: StepProps) {
   const roles = [
     { value: "student", icon: GraduationCap, title: "I'm a Student", desc: "I want to learn with AI-powered lessons and tutoring.", gradient: "from-primary to-secondary" },
     { value: "parent", icon: Users, title: "I'm a Parent", desc: "I want to manage my child's learning and track progress.", gradient: "from-blue-500 to-cyan-500" },
@@ -170,7 +187,7 @@ function StepSelectRole({ data, setData }: { data: any; setData: (d: any) => voi
   );
 }
 
-function StepChooseGrade({ data, setData }: { data: any; setData: (d: any) => void }) {
+function StepChooseGrade({ data, setData }: StepProps) {
   const grades = [
     "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6",
     "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12",
@@ -208,7 +225,7 @@ function StepChooseGrade({ data, setData }: { data: any; setData: (d: any) => vo
   );
 }
 
-function StepChooseCurriculum({ data, setData }: { data: any; setData: (d: any) => void }) {
+function StepChooseCurriculum({ data, setData }: StepProps) {
   const curricula = [
     { value: "uk", flag: "🇬🇧", title: "UK Curriculum", desc: "GCSE, A-Levels, Key Stages" },
     { value: "us", flag: "🇺🇸", title: "US Common Core", desc: "K-12 US Standards" },
@@ -252,7 +269,7 @@ function StepChooseCurriculum({ data, setData }: { data: any; setData: (d: any) 
   );
 }
 
-function StepSelectSubjects({ data, setData }: { data: any; setData: (d: any) => void }) {
+function StepSelectSubjects({ data, setData }: StepProps) {
   const subjects = [
     { value: "math", icon: Calculator, label: "Math", color: "from-amber-400 to-orange-500" },
     { value: "science", icon: Beaker, label: "Science", color: "from-emerald-400 to-teal-500" },
@@ -265,10 +282,10 @@ function StepSelectSubjects({ data, setData }: { data: any; setData: (d: any) =>
   ];
 
   const toggleSubject = (val: string) => {
-    const current = data.subjects as string[];
+    const current = data.subjects;
     setData({
       ...data,
-      subjects: current.includes(val) ? current.filter((s: string) => s !== val) : [...current, val],
+      subjects: current.includes(val) ? current.filter((s) => s !== val) : [...current, val],
     });
   };
 
@@ -281,7 +298,7 @@ function StepSelectSubjects({ data, setData }: { data: any; setData: (d: any) =>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg mx-auto mb-8">
         {subjects.map((subj) => {
           const Icon = subj.icon;
-          const selected = (data.subjects as string[]).includes(subj.value);
+          const selected = data.subjects.includes(subj.value);
           return (
             <button
               key={subj.value}

@@ -1,8 +1,11 @@
 import { ReactNode } from "react";
+import { useLocation } from "wouter";
 import { TopNav } from "./TopNav";
 import { BottomNav } from "./BottomNav";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const STANDALONE_ROUTES = ["/landing", "/signup"];
 
 interface LayoutProps {
   children: ReactNode;
@@ -13,9 +16,12 @@ interface LayoutProps {
 }
 
 export function Layout({ children, title, subtitle, extraHeader, noScroll }: LayoutProps) {
+  const [location] = useLocation();
+  const hideNav = STANDALONE_ROUTES.some((r) => location.startsWith(r));
+
   return (
     <div className="flex flex-col h-screen w-full bg-background overflow-hidden">
-      <TopNav />
+      {!hideNav && <TopNav />}
       <main className="flex-1 flex flex-col min-w-0 min-h-0 relative">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none" />
         
@@ -63,7 +69,7 @@ export function Layout({ children, title, subtitle, extraHeader, noScroll }: Lay
           </motion.div>
         </div>
       </main>
-      <BottomNav />
+      {!hideNav && <BottomNav />}
     </div>
   );
 }
