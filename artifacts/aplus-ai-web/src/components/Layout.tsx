@@ -78,7 +78,7 @@ export function Layout({ children, title, subtitle, extraHeader, noScroll }: Lay
           </header>
         )}
         
-        <div className={cn("flex-1", !noScroll && "overflow-auto")}>
+        <div className={cn("flex-1 min-h-0", !noScroll && "overflow-auto")}>
           <motion.div 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
