@@ -47,6 +47,10 @@ const leaderboard = [
 export default function Community() {
   const [activeFilter, setActiveFilter] = useState<string | null>(null);
 
+  const filteredQuestions = activeFilter
+    ? questions.filter(q => q.subject === activeFilter)
+    : questions;
+
   return (
     <Layout title="Community" subtitle="Ask questions, help peers, climb the leaderboard">
       <div className="max-w-7xl mx-auto pb-12">
@@ -83,7 +87,7 @@ export default function Community() {
               </div>
             </div>
 
-            {questions.map((q, qi) => (
+            {filteredQuestions.map((q, qi) => (
               <motion.div
                 key={q.id}
                 initial={{ opacity: 0, y: 20 }}
