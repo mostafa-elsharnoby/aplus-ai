@@ -1,232 +1,215 @@
-import { Star, Flame, Zap, BookOpen, FlaskConical, Globe, Camera, Play, TrendingUp, Award, Clock, ChevronRight, Bell } from "lucide-react";
+import { BookOpen, Play, ChevronRight, ChevronDown, Volume2, Bookmark, Clock, CheckCircle } from "lucide-react";
 import { Sidebar } from "./_shared/Sidebar";
-import { Mascot } from "./_shared/Mascot";
 
 const subjects = [
-  { name: "Mathematics", icon: "📐", progress: 78, color: "#2E7BFF", bg: "#EEF4FF", lessons: 24 },
-  { name: "Science", icon: "🔬", progress: 65, color: "#22C55E", bg: "#F0FDF4", lessons: 18 },
-  { name: "English", icon: "📖", progress: 91, color: "#7A5FFF", bg: "#F5F3FF", lessons: 30 },
-  { name: "History", icon: "🏛️", progress: 54, color: "#FFD84D", bg: "#FFFBEB", lessons: 15 },
+  { name: "Math", icon: "📐", progress: 65, color: "#7C3AED", bg: "#F5F3FF", lessons: 24, sections: 6 },
+  { name: "Science", icon: "🔬", progress: 40, color: "#22C55E", bg: "#F0FDF4", lessons: 18, sections: 5 },
+  { name: "English", icon: "📖", progress: 80, color: "#3B82F6", bg: "#EFF6FF", lessons: 30, sections: 8 },
+  { name: "Arabic", icon: "🕌", progress: 55, color: "#F59E0B", bg: "#FFFBEB", lessons: 20, sections: 5 },
+  { name: "History", icon: "🏛️", progress: 30, color: "#EF4444", bg: "#FEF2F2", lessons: 15, sections: 4 },
 ];
 
-const weeklyData = [40, 65, 55, 80, 70, 90, 75];
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const maxVal = 90;
-
-const badges = [
-  { icon: "🔥", label: "Hot Streak", color: "#FF6B35" },
-  { icon: "⭐", label: "Star Learner", color: "#FFD84D" },
-  { icon: "🧠", label: "Deep Thinker", color: "#7A5FFF" },
-  { icon: "🏆", label: "Top Student", color: "#22C55E" },
-];
-
-const recommendations = [
-  { title: "Quadratic Equations", subject: "Math", duration: "20 min", level: "Grade 8", icon: "📐" },
-  { title: "Cell Biology Basics", subject: "Science", duration: "15 min", level: "Grade 8", icon: "🔬" },
-  { title: "Shakespeare Analysis", subject: "English", duration: "25 min", level: "Grade 8", icon: "📖" },
+const mathSections = [
+  { title: "Section 1: Fractions", lessons: [
+    { num: 1, title: "Introduction to Fractions", duration: "12 min", done: true },
+    { num: 2, title: "Adding & Subtracting Fractions", duration: "15 min", done: true },
+    { num: 3, title: "Multiplying Fractions", duration: "18 min", done: false, current: true },
+  ]},
+  { title: "Section 2: Decimals", lessons: [
+    { num: 4, title: "Decimal Place Values", duration: "10 min", done: false },
+    { num: 5, title: "Converting Fractions to Decimals", duration: "14 min", done: false },
+  ]},
 ];
 
 export function Dashboard() {
   return (
-    <div className="flex min-h-screen" style={{ background: "#F5F7FB", fontFamily: "'Inter', sans-serif" }}>
-      <Sidebar active="dashboard" />
+    <div className="flex min-h-screen" style={{ background: "#F8F7FC", fontFamily: "'Inter', sans-serif" }}>
+      <Sidebar active="subjects" />
 
       <main className="flex-1 overflow-auto">
-        {/* Top bar */}
         <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-slate-100 sticky top-0 z-10">
           <div>
-            <h1 className="text-2xl font-bold" style={{ color: "#0F172A" }}>Good morning, Ahmed! 👋</h1>
-            <p className="text-sm mt-0.5" style={{ color: "#64748B" }}>Ready to learn something amazing today?</p>
-          </div>
-          <div className="flex items-center gap-4">
-            <button className="w-10 h-10 rounded-xl flex items-center justify-center relative bg-slate-50 hover:bg-slate-100">
-              <Bell className="w-5 h-5" style={{ color: "#64748B" }} />
-              <div className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ background: "#2E7BFF" }} />
-            </button>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-xl" style={{ background: "linear-gradient(135deg, #EEF4FF, #F0EBFF)" }}>
-              <Flame className="w-4 h-4 text-orange-500" />
-              <span className="text-sm font-bold text-orange-500">12-day streak!</span>
-            </div>
+            <h1 className="text-2xl font-bold" style={{ color: "#0F172A" }}>Subjects & Lessons</h1>
+            <p className="text-sm mt-0.5" style={{ color: "#64748B" }}>Choose a subject to start learning</p>
           </div>
         </div>
 
-        <div className="px-8 py-6 space-y-6">
-          {/* Hero section */}
-          <div className="rounded-3xl overflow-hidden relative" style={{ background: "linear-gradient(135deg, #2E7BFF 0%, #7A5FFF 100%)", minHeight: 200 }}>
-            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 80% 50%, white 0%, transparent 60%)" }} />
-            <div className="flex items-center justify-between px-8 py-7">
-              <div className="text-white">
-                <p className="text-blue-100 text-sm font-medium mb-1">Continue where you left off</p>
-                <h2 className="text-3xl font-bold mb-2">Quadratic Equations</h2>
-                <p className="text-blue-100 mb-6">Chapter 5 • 45% complete • 20 min left</p>
-                <div className="flex gap-3">
-                  <button className="flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-sm bg-white" style={{ color: "#2E7BFF" }}>
-                    <Play className="w-4 h-4" />
-                    Continue Session
-                  </button>
-                  <button className="flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-sm border-2 border-white/40 text-white hover:bg-white/10">
-                    <Camera className="w-4 h-4" />
-                    Scan Homework
-                  </button>
-                </div>
-              </div>
-              <div className="flex-shrink-0">
-                <Mascot size="lg" speaking={true} message="Let's ace it today!" />
-              </div>
-            </div>
-            {/* Progress bar */}
-            <div className="px-8 pb-6">
-              <div className="flex items-center justify-between text-xs text-blue-100 mb-2">
-                <span>Session Progress</span>
-                <span>45%</span>
-              </div>
-              <div className="h-2 rounded-full bg-white/20">
-                <div className="h-2 rounded-full bg-white" style={{ width: "45%" }} />
-              </div>
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div className="grid grid-cols-4 gap-4">
-            {[
-              { label: "Total XP", value: "2,840", icon: Zap, color: "#2E7BFF", bg: "#EEF4FF", sub: "+120 today" },
-              { label: "Study Streak", value: "12 Days", icon: Flame, color: "#FF6B35", bg: "#FFF4EF", sub: "Personal best!" },
-              { label: "Hours Studied", value: "48.5h", icon: Clock, color: "#7A5FFF", bg: "#F5F3FF", sub: "This month" },
-              { label: "Topics Mastered", value: "23", icon: Award, color: "#22C55E", bg: "#F0FDF4", sub: "+3 this week" },
-            ].map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div key={stat.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-50">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: stat.bg }}>
-                      <Icon className="w-5 h-5" style={{ color: stat.color }} />
+        <div className="flex">
+          <div className="w-[380px] border-r border-slate-100 bg-white min-h-[calc(100vh-73px)]">
+            <div className="p-4 space-y-2">
+              {subjects.map((subj, idx) => (
+                <div key={subj.name}>
+                  <div
+                    className={`flex items-center gap-3 p-4 rounded-2xl cursor-pointer transition-all ${idx === 0 ? "shadow-sm" : "hover:bg-slate-50"}`}
+                    style={idx === 0 ? { background: subj.bg, boxShadow: `0 0 0 2px ${subj.color}40` } : {}}
+                  >
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{ background: subj.bg }}>
+                      {subj.icon}
                     </div>
-                    <TrendingUp className="w-4 h-4" style={{ color: "#22C55E" }} />
-                  </div>
-                  <p className="text-2xl font-bold" style={{ color: "#0F172A" }}>{stat.value}</p>
-                  <p className="text-xs mt-1" style={{ color: "#64748B" }}>{stat.label}</p>
-                  <p className="text-xs font-medium mt-1" style={{ color: stat.color }}>{stat.sub}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="grid grid-cols-3 gap-6">
-            {/* Subjects Grid */}
-            <div className="col-span-2">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-bold" style={{ color: "#0F172A" }}>My Subjects</h2>
-                <button className="text-sm font-medium" style={{ color: "#2E7BFF" }}>View all</button>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                {subjects.map((subj) => (
-                  <div key={subj.name} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-50 hover:shadow-md transition-shadow cursor-pointer">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{ background: subj.bg }}>
-                        {subj.icon}
-                      </div>
-                      <div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between">
                         <p className="font-semibold text-sm" style={{ color: "#0F172A" }}>{subj.name}</p>
-                        <p className="text-xs" style={{ color: "#64748B" }}>{subj.lessons} lessons</p>
+                        <span className="text-xs font-bold" style={{ color: subj.color }}>{subj.progress}%</span>
+                      </div>
+                      <p className="text-xs" style={{ color: "#64748B" }}>{subj.lessons} lessons • {subj.sections} sections</p>
+                      <div className="h-1.5 rounded-full mt-2" style={{ background: "#E2E8F0" }}>
+                        <div className="h-1.5 rounded-full" style={{ width: `${subj.progress}%`, background: subj.color }} />
                       </div>
                     </div>
-                    <div className="mb-2">
-                      <div className="flex justify-between text-xs mb-1.5" style={{ color: "#64748B" }}>
-                        <span>Progress</span>
-                        <span style={{ color: subj.color }} className="font-semibold">{subj.progress}%</span>
-                      </div>
-                      <div className="h-2 rounded-full bg-slate-100">
-                        <div className="h-2 rounded-full transition-all" style={{ width: `${subj.progress}%`, background: subj.color }} />
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between mt-3">
-                      <span className="text-xs px-2 py-1 rounded-lg font-medium" style={{ background: subj.bg, color: subj.color }}>Continue</span>
-                      <ChevronRight className="w-4 h-4" style={{ color: "#64748B" }} />
-                    </div>
+                    <ChevronRight className="w-4 h-4 flex-shrink-0" style={{ color: "#94A3B8" }} />
                   </div>
-                ))}
-              </div>
-            </div>
 
-            {/* Weekly Progress Chart */}
-            <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-50">
-              <h2 className="text-base font-bold mb-4" style={{ color: "#0F172A" }}>Weekly Study Time</h2>
-              <div className="flex items-end gap-2 h-32 mb-3">
-                {weeklyData.map((val, i) => (
-                  <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                    <div
-                      className="w-full rounded-t-lg transition-all"
-                      style={{
-                        height: `${(val / maxVal) * 100}%`,
-                        background: i === 5 ? "linear-gradient(180deg, #2E7BFF, #7A5FFF)" : "#EEF4FF",
-                        minHeight: 8
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-end gap-2">
-                {days.map((d, i) => (
-                  <div key={i} className="flex-1 text-center">
-                    <span className="text-xs" style={{ color: i === 5 ? "#2E7BFF" : "#64748B", fontWeight: i === 5 ? 700 : 400 }}>{d}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748B" }}>This week total</span>
-                  <span className="text-sm font-bold" style={{ color: "#2E7BFF" }}>7h 25min</span>
+                  {idx === 0 && (
+                    <div className="mt-2 ml-4 space-y-1">
+                      {mathSections.map((section, si) => (
+                        <div key={section.title}>
+                          <div className="flex items-center gap-2 px-3 py-2 cursor-pointer">
+                            <ChevronDown className="w-3.5 h-3.5" style={{ color: si === 0 ? "#7C3AED" : "#94A3B8" }} />
+                            <span className="text-xs font-semibold" style={{ color: si === 0 ? "#7C3AED" : "#64748B" }}>{section.title}</span>
+                          </div>
+                          {si === 0 && (
+                            <div className="ml-6 space-y-0.5">
+                              {section.lessons.map((lesson) => (
+                                <div key={lesson.num} className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs cursor-pointer ${lesson.current ? "font-semibold" : ""}`}
+                                  style={{ background: lesson.current ? "#F5F3FF" : "transparent", color: lesson.done ? "#22C55E" : lesson.current ? "#7C3AED" : "#64748B" }}>
+                                  {lesson.done ? <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "#22C55E" }} /> :
+                                   lesson.current ? <Play className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "#7C3AED" }} /> :
+                                   <div className="w-3.5 h-3.5 rounded-full border-2 flex-shrink-0" style={{ borderColor: "#CBD5E1" }} />}
+                                  <span className="flex-1">{lesson.title}</span>
+                                  <span style={{ color: "#94A3B8" }}>{lesson.duration}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div className="flex items-center gap-1 mt-1">
-                  <TrendingUp className="w-3 h-3" style={{ color: "#22C55E" }} />
-                  <span className="text-xs" style={{ color: "#22C55E" }}>+23% vs last week</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-6">
-            {/* Recommended Lessons */}
-            <div className="col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-50">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-bold" style={{ color: "#0F172A" }}>Recommended for You</h2>
-                <span className="text-xs px-3 py-1 rounded-full font-medium" style={{ background: "#EEF4FF", color: "#2E7BFF" }}>AI Picks</span>
+          <div className="flex-1 p-6 space-y-5">
+            <div className="rounded-3xl overflow-hidden shadow-sm" style={{ background: "#0F0A1F" }}>
+              <div className="relative" style={{ aspectRatio: "16/9", maxHeight: 320 }}>
+                <div className="absolute inset-0 flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1a1035, #2d1b69)" }}>
+                  <div className="text-center">
+                    <div className="w-20 h-20 rounded-full mx-auto mb-3 flex items-center justify-center" style={{ background: "linear-gradient(135deg, #7C3AED, #A855F7)", boxShadow: "0 0 40px rgba(124,58,237,0.4)" }}>
+                      <Play className="w-8 h-8 text-white ml-1" />
+                    </div>
+                    <p className="text-white font-semibold">Lesson 3: Multiplying Fractions</p>
+                    <p className="text-purple-300 text-sm mt-1">AI Avatar Teacher</p>
+                  </div>
+                </div>
+
+                <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ background: "rgba(124,58,237,0.9)" }}>
+                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  <span className="text-xs text-white font-medium">LIVE LESSON</span>
+                </div>
+
+                <div className="absolute top-4 right-4 flex gap-2">
+                  <button className="p-2 rounded-lg" style={{ background: "rgba(255,255,255,0.15)" }}>
+                    <Volume2 className="w-4 h-4 text-white" />
+                  </button>
+                  <button className="p-2 rounded-lg" style={{ background: "rgba(255,255,255,0.15)" }}>
+                    <Bookmark className="w-4 h-4 text-white" />
+                  </button>
+                </div>
+
+                <div className="absolute bottom-0 left-0 right-0 px-4 pb-3">
+                  <div className="flex items-center gap-3 text-xs text-white/70 mb-1.5">
+                    <span>3:42 / 18:00</span>
+                    <span>•</span>
+                    <span>1.0x speed</span>
+                  </div>
+                  <div className="h-1.5 rounded-full" style={{ background: "rgba(255,255,255,0.2)" }}>
+                    <div className="h-1.5 rounded-full" style={{ width: "20%", background: "#A855F7" }} />
+                  </div>
+                </div>
+
+                <div className="absolute right-4 bottom-16 w-16 h-16 rounded-2xl overflow-hidden shadow-lg" style={{ background: "linear-gradient(135deg, #7C3AED, #A855F7)" }}>
+                  <div className="w-full h-full flex items-center justify-center">
+                    <img src="/__mockup/images/aplus-logo.png" alt="AI Tutor" className="w-10 h-10 object-contain" />
+                  </div>
+                </div>
               </div>
-              <div className="space-y-3">
-                {recommendations.map((lesson) => (
-                  <div key={lesson.title} className="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors">
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-slate-50 flex-shrink-0">
-                      {lesson.icon}
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
+              <div className="col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-sm font-bold" style={{ color: "#0F172A" }}>Lesson Transcript</h3>
+                  <span className="text-xs px-2 py-1 rounded-lg" style={{ background: "#F5F3FF", color: "#7C3AED" }}>Auto-generated</span>
+                </div>
+                <div className="space-y-3 text-sm" style={{ color: "#475569" }}>
+                  <p><span className="font-semibold" style={{ color: "#7C3AED" }}>AI Tutor:</span> When we multiply fractions, we multiply the numerators together and the denominators together...</p>
+                  <p><span className="font-semibold" style={{ color: "#7C3AED" }}>AI Tutor:</span> For example, 3/4 × 2/5 = (3×2)/(4×5) = 6/20, which simplifies to 3/10.</p>
+                  <p className="opacity-50"><span className="font-semibold">AI Tutor:</span> Let me show you why we don't need common denominators for multiplication...</p>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                <h3 className="text-sm font-bold mb-3" style={{ color: "#0F172A" }}>Chapters</h3>
+                <div className="space-y-2">
+                  {[
+                    { t: "Introduction", time: "0:00", done: true },
+                    { t: "Basic Rules", time: "2:30", done: true },
+                    { t: "Examples", time: "6:15", current: true },
+                    { t: "Practice", time: "12:00" },
+                    { t: "Summary", time: "16:00" },
+                  ].map((ch) => (
+                    <div key={ch.t} className="flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer text-xs"
+                      style={{ background: ch.current ? "#F5F3FF" : "transparent" }}>
+                      {ch.done ? <CheckCircle className="w-3.5 h-3.5" style={{ color: "#22C55E" }} /> :
+                       ch.current ? <Play className="w-3.5 h-3.5" style={{ color: "#7C3AED" }} /> :
+                       <Clock className="w-3.5 h-3.5" style={{ color: "#CBD5E1" }} />}
+                      <span className="flex-1" style={{ color: ch.current ? "#7C3AED" : ch.done ? "#22C55E" : "#64748B" }}>{ch.t}</span>
+                      <span style={{ color: "#94A3B8" }}>{ch.time}</span>
                     </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-semibold" style={{ color: "#0F172A" }}>{lesson.title}</p>
-                      <p className="text-xs" style={{ color: "#64748B" }}>{lesson.subject} • {lesson.level}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl p-5 shadow-sm border-2" style={{ borderColor: "#DDD6FE" }}>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: "#7C3AED" }}>
+                  <span className="text-white text-xs font-bold">?</span>
+                </div>
+                <span className="text-sm font-bold" style={{ color: "#7C3AED" }}>Checkpoint Question</span>
+                <span className="text-xs px-2 py-0.5 rounded-full ml-auto" style={{ background: "#FFFBEB", color: "#D97706" }}>+10 XP</span>
+              </div>
+              <p className="text-sm font-semibold mb-4" style={{ color: "#0F172A" }}>What is 3/4 × 1/4?</p>
+              <div className="grid grid-cols-3 gap-3">
+                {[
+                  { id: "A", text: "3/16", correct: true },
+                  { id: "B", text: "4/8", correct: false },
+                  { id: "C", text: "3/8", correct: false },
+                ].map((opt) => (
+                  <div key={opt.id} className="flex items-center gap-2 p-3 rounded-xl border-2 cursor-pointer transition-all"
+                    style={{ borderColor: opt.correct ? "#22C55E" : "#E2E8F0", background: opt.correct ? "#F0FDF4" : "#FAFAFA" }}>
+                    <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold"
+                      style={{ background: opt.correct ? "#22C55E" : "#E2E8F0", color: opt.correct ? "white" : "#64748B" }}>
+                      {opt.correct ? "✓" : opt.id}
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-medium" style={{ color: "#64748B" }}>{lesson.duration}</span>
-                      <button className="px-4 py-2 rounded-xl text-xs font-semibold text-white" style={{ background: "linear-gradient(135deg, #2E7BFF, #7A5FFF)" }}>
-                        Start
-                      </button>
-                    </div>
+                    <span className="text-sm font-medium" style={{ color: opt.correct ? "#15803D" : "#0F172A" }}>{opt.text}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Badges */}
-            <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-50">
-              <h2 className="text-base font-bold mb-4" style={{ color: "#0F172A" }}>Achievements</h2>
-              <div className="grid grid-cols-2 gap-3">
-                {badges.map((badge) => (
-                  <div key={badge.label} className="flex flex-col items-center gap-2 p-3 rounded-xl border border-slate-100 hover:border-blue-200 transition-colors">
-                    <div className="text-2xl">{badge.icon}</div>
-                    <p className="text-xs font-medium text-center" style={{ color: "#64748B" }}>{badge.label}</p>
-                  </div>
-                ))}
+            <div className="flex items-start gap-4 p-4 rounded-2xl" style={{ background: "linear-gradient(135deg, #F5F3FF, #EDE9FE)" }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "linear-gradient(135deg, #7C3AED, #A855F7)" }}>
+                <img src="/__mockup/images/aplus-logo.png" alt="AI" className="w-6 h-6 object-contain" />
               </div>
-              <button className="w-full mt-4 py-2.5 rounded-xl text-sm font-medium border-2 border-dashed border-slate-200 hover:border-blue-300 transition-colors" style={{ color: "#64748B" }}>
-                View all 28 badges
-              </button>
+              <div>
+                <p className="text-xs font-semibold mb-1" style={{ color: "#7C3AED" }}>AI Tutor Assistant</p>
+                <p className="text-sm" style={{ color: "#0F172A" }}>Need help understanding this lesson? Ask me anything!</p>
+                <button className="mt-2 px-4 py-2 rounded-xl text-xs font-semibold text-white" style={{ background: "linear-gradient(135deg, #7C3AED, #A855F7)" }}>
+                  <BookOpen className="w-3.5 h-3.5 inline mr-1" /> Ask Question
+                </button>
+              </div>
             </div>
           </div>
         </div>

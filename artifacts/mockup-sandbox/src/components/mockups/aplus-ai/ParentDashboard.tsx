@@ -1,245 +1,194 @@
-import { TrendingUp, Clock, BookOpen, AlertCircle, ChevronRight, Bell, Star, BarChart2, Shield, Users } from "lucide-react";
-import { Mascot } from "./_shared/Mascot";
-
-const weeklyActivity = [
-  { day: "Mon", mins: 45, color: "#EEF4FF" },
-  { day: "Tue", mins: 60, color: "#EEF4FF" },
-  { day: "Wed", mins: 30, color: "#EEF4FF" },
-  { day: "Thu", mins: 80, color: "#EEF4FF" },
-  { day: "Fri", mins: 55, color: "#EEF4FF" },
-  { day: "Sat", mins: 90, color: "linear-gradient(180deg, #2E7BFF, #7A5FFF)" },
-  { day: "Sun", mins: 40, color: "#EEF4FF" },
-];
-const maxMins = 90;
-
-const subjects = [
-  { name: "English", icon: "📖", score: 91, trend: +8, color: "#7A5FFF" },
-  { name: "Mathematics", icon: "📐", score: 78, trend: +12, color: "#2E7BFF" },
-  { name: "Science", icon: "🔬", score: 65, trend: +5, color: "#22C55E" },
-  { name: "History", icon: "🏛️", score: 54, trend: -2, color: "#EF4444" },
-];
-
-const insights = [
-  {
-    icon: "📈",
-    title: "Algebra improvement",
-    body: "Ahmed improved 15% in algebra this week — his best growth in 3 months.",
-    type: "positive",
-  },
-  {
-    icon: "⚠️",
-    title: "Needs help with fractions",
-    body: "Ahmed struggled with fraction division. Recommend 2 extra sessions this week.",
-    type: "warning",
-  },
-  {
-    icon: "🏆",
-    title: "New achievement unlocked",
-    body: "Ahmed earned the 'Star Learner' badge for scoring A+ on 5 consecutive quizzes!",
-    type: "positive",
-  },
-];
-
-const sessions = [
-  { date: "Today, 4:30 PM", subject: "Math", duration: "45 min", topics: "Quadratic Equations", score: 92 },
-  { date: "Yesterday, 3:00 PM", subject: "English", duration: "30 min", topics: "Shakespeare Analysis", score: 88 },
-  { date: "Mar 11, 5:00 PM", subject: "Science", duration: "60 min", topics: "Cell Biology", score: 74 },
-];
+import { User, Bell, BookOpen, Link2, Shield, ChevronRight, Globe, Moon, Sun } from "lucide-react";
+import { Sidebar } from "./_shared/Sidebar";
 
 export function ParentDashboard() {
   return (
-    <div className="min-h-screen" style={{ background: "#F5F7FB", fontFamily: "'Inter', sans-serif" }}>
-      {/* Parent Navbar */}
-      <nav className="bg-white border-b border-slate-100 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #2E7BFF, #7A5FFF)" }}>
-            <Star className="w-5 h-5 text-white fill-white" />
-          </div>
-          <span className="font-bold text-lg" style={{ color: "#0F172A" }}>A<span style={{ color: "#2E7BFF" }}>+</span> AI <span className="font-normal text-base" style={{ color: "#64748B" }}>— Parent Portal</span></span>
-        </div>
-        <div className="flex items-center gap-4">
-          <button className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium" style={{ background: "#F5F7FB", color: "#64748B" }}>
-            <Users className="w-4 h-4" /> Switch Child
-          </button>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-xl" style={{ background: "#EEF4FF" }}>
-            <Shield className="w-4 h-4" style={{ color: "#2E7BFF" }} />
-            <span className="text-sm font-medium" style={{ color: "#2E7BFF" }}>Parent Account</span>
-          </div>
-          <button className="w-10 h-10 rounded-xl flex items-center justify-center relative bg-slate-50">
-            <Bell className="w-5 h-5" style={{ color: "#64748B" }} />
-            <div className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ background: "#EF4444" }} />
-          </button>
-        </div>
-      </nav>
+    <div className="flex min-h-screen" style={{ background: "#F8F7FC", fontFamily: "'Inter', sans-serif" }}>
+      <Sidebar active="profile" />
 
-      <div className="max-w-7xl mx-auto px-8 py-6 space-y-6">
-        {/* Student header */}
-        <div className="rounded-3xl overflow-hidden relative" style={{ background: "linear-gradient(135deg, #2E7BFF 0%, #7A5FFF 100%)", padding: "28px 32px" }}>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-5">
-              <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold text-white" style={{ background: "rgba(255,255,255,0.2)" }}>
+      <main className="flex-1 overflow-auto">
+        <div className="flex items-center justify-between px-8 py-5 bg-white border-b border-slate-100 sticky top-0 z-10">
+          <div>
+            <h1 className="text-2xl font-bold" style={{ color: "#0F172A" }}>Profile</h1>
+            <p className="text-sm mt-0.5" style={{ color: "#64748B" }}>Manage your account and preferences</p>
+          </div>
+        </div>
+
+        <div className="px-8 py-6 max-w-4xl">
+          <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 mb-6">
+            <div className="flex items-center gap-5 mb-6">
+              <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-bold text-white" style={{ background: "linear-gradient(135deg, #7C3AED, #A855F7)" }}>
                 AH
               </div>
-              <div className="text-white">
-                <h1 className="text-2xl font-bold">Ahmed Hassan</h1>
-                <p className="text-blue-100 text-sm mt-0.5">Grade 8 • Age 13 • Enrolled since Sep 2024</p>
-                <div className="flex items-center gap-3 mt-3">
-                  <span className="text-xs px-3 py-1.5 rounded-full font-medium bg-white/20 text-white">🔥 12-day streak</span>
-                  <span className="text-xs px-3 py-1.5 rounded-full font-medium bg-white/20 text-white">⭐ 2,840 XP</span>
-                  <span className="text-xs px-3 py-1.5 rounded-full font-medium bg-white/20 text-white">🏆 Level 14</span>
+              <div className="flex-1">
+                <h2 className="text-xl font-bold" style={{ color: "#0F172A" }}>Ahmed Hassan</h2>
+                <p className="text-sm" style={{ color: "#64748B" }}>Student Account • Member since Sep 2024</p>
+                <div className="flex items-center gap-2 mt-2">
+                  <span className="text-xs px-3 py-1 rounded-full font-medium" style={{ background: "#F5F3FF", color: "#7C3AED" }}>Grade 8</span>
+                  <span className="text-xs px-3 py-1 rounded-full font-medium" style={{ background: "#F0FDF4", color: "#22C55E" }}>Level 14</span>
+                  <span className="text-xs px-3 py-1 rounded-full font-medium" style={{ background: "#FFFBEB", color: "#D97706" }}>2,840 XP</span>
                 </div>
               </div>
+              <button className="px-4 py-2 rounded-xl text-sm font-semibold" style={{ background: "#F5F3FF", color: "#7C3AED" }}>
+                Edit Photo
+              </button>
             </div>
-            <Mascot size="md" speaking={true} message="Ahmed is doing great!" />
-          </div>
-        </div>
 
-        {/* Quick stats */}
-        <div className="grid grid-cols-4 gap-4">
-          {[
-            { label: "Hours This Week", value: "6.5h", icon: Clock, color: "#2E7BFF", bg: "#EEF4FF", delta: "+1.5h vs last week" },
-            { label: "Avg Quiz Score", value: "87%", icon: BarChart2, color: "#22C55E", bg: "#F0FDF4", delta: "+5% improvement" },
-            { label: "Sessions Completed", value: "28", icon: BookOpen, color: "#7A5FFF", bg: "#F5F3FF", delta: "This month" },
-            { label: "Topics Mastered", value: "23/40", icon: Star, color: "#FFD84D", bg: "#FFFBEB", delta: "57% complete" },
-          ].map((stat) => {
-            const Icon = stat.icon;
-            return (
-              <div key={stat.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-50">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: stat.bg }}>
-                    <Icon className="w-5 h-5" style={{ color: stat.color }} />
-                  </div>
-                  <TrendingUp className="w-4 h-4" style={{ color: "#22C55E" }} />
-                </div>
-                <p className="text-2xl font-bold" style={{ color: "#0F172A" }}>{stat.value}</p>
-                <p className="text-xs mt-0.5" style={{ color: "#64748B" }}>{stat.label}</p>
-                <p className="text-xs font-medium mt-1" style={{ color: stat.color }}>{stat.delta}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-3 gap-6">
-          {/* Weekly activity */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-            <h2 className="text-base font-bold mb-4" style={{ color: "#0F172A" }}>Weekly Learning Activity</h2>
-            <div className="flex items-end gap-3 h-32 mb-3">
-              {weeklyActivity.map((d, i) => (
-                <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                  <p className="text-xs font-medium" style={{ color: "#64748B" }}>{d.mins}m</p>
-                  <div
-                    className="w-full rounded-t-lg"
-                    style={{
-                      height: `${(d.mins / maxMins) * 100}%`,
-                      background: i === 5 ? "linear-gradient(180deg, #2E7BFF, #7A5FFF)" : "#EEF4FF",
-                      minHeight: 6,
-                    }}
-                  />
+            <h3 className="text-sm font-bold mb-4" style={{ color: "#0F172A" }}>Student Information</h3>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { label: "Full Name", value: "Ahmed Hassan" },
+                { label: "Email", value: "ahmed.h@school.edu" },
+                { label: "Grade", value: "Grade 8" },
+                { label: "School System", value: "International Curriculum" },
+                { label: "Date of Birth", value: "March 15, 2012" },
+                { label: "Language", value: "English / Arabic" },
+              ].map((field) => (
+                <div key={field.label} className="p-3 rounded-xl" style={{ background: "#F8FAFC" }}>
+                  <p className="text-xs font-medium mb-1" style={{ color: "#94A3B8" }}>{field.label}</p>
+                  <p className="text-sm font-semibold" style={{ color: "#0F172A" }}>{field.value}</p>
                 </div>
               ))}
             </div>
-            <div className="flex gap-3">
-              {weeklyActivity.map((d, i) => (
-                <div key={i} className="flex-1 text-center">
-                  <span className="text-xs" style={{ color: i === 5 ? "#2E7BFF" : "#64748B", fontWeight: i === 5 ? 700 : 400 }}>{d.day}</span>
-                </div>
-              ))}
-            </div>
-            <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs" style={{ color: "#64748B" }}>Total this week</span>
-              <span className="text-sm font-bold" style={{ color: "#2E7BFF" }}>6h 25min</span>
-            </div>
+            <button className="mt-4 px-5 py-2.5 rounded-xl text-sm font-semibold text-white" style={{ background: "linear-gradient(135deg, #7C3AED, #A855F7)" }}>
+              <User className="w-4 h-4 inline mr-1" /> Edit Profile
+            </button>
           </div>
 
-          {/* Subject Performance */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-            <h2 className="text-base font-bold mb-4" style={{ color: "#0F172A" }}>Subject Performance</h2>
+          <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 mb-6">
+            <h3 className="text-sm font-bold mb-4" style={{ color: "#0F172A" }}>Learning Preferences</h3>
             <div className="space-y-4">
-              {subjects.map((subj) => (
-                <div key={subj.name}>
-                  <div className="flex items-center gap-3 mb-1.5">
-                    <span className="text-base">{subj.icon}</span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-0.5">
-                        <span className="text-sm font-medium" style={{ color: "#0F172A" }}>{subj.name}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium" style={{ color: subj.trend > 0 ? "#22C55E" : "#EF4444" }}>
-                            {subj.trend > 0 ? "+" : ""}{subj.trend}%
-                          </span>
-                          <span className="text-sm font-bold" style={{ color: subj.color }}>{subj.score}%</span>
-                        </div>
-                      </div>
-                    </div>
+              {[
+                { label: "Preferred Learning Style", value: "Visual + Interactive", icon: "🎨" },
+                { label: "Difficulty Level", value: "Adaptive (currently Medium)", icon: "📊" },
+                { label: "Study Reminders", value: "Daily at 4:00 PM", icon: "⏰" },
+                { label: "AI Voice", value: "Friendly Teacher", icon: "🗣️" },
+              ].map((pref) => (
+                <div key={pref.label} className="flex items-center gap-4 p-4 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                  <span className="text-xl">{pref.icon}</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold" style={{ color: "#0F172A" }}>{pref.label}</p>
+                    <p className="text-xs" style={{ color: "#64748B" }}>{pref.value}</p>
                   </div>
-                  <div className="h-2 rounded-full" style={{ background: "#F1F5F9" }}>
-                    <div className="h-2 rounded-full" style={{ width: `${subj.score}%`, background: subj.color }} />
-                  </div>
+                  <ChevronRight className="w-4 h-4" style={{ color: "#94A3B8" }} />
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-4 border-t border-slate-100">
-              <div className="flex items-center gap-2 p-3 rounded-xl" style={{ background: "#FEF2F2" }}>
-                <AlertCircle className="w-4 h-4 flex-shrink-0" style={{ color: "#EF4444" }} />
-                <p className="text-xs" style={{ color: "#DC2626" }}>
-                  <strong>History needs attention</strong> — score dropped 2% this week
-                </p>
+
+            <div className="mt-4 p-4 rounded-xl" style={{ background: "#F8FAFC" }}>
+              <h4 className="text-xs font-bold mb-3" style={{ color: "#64748B" }}>ENROLLED SUBJECTS</h4>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { name: "Math", icon: "📐", active: true },
+                  { name: "Science", icon: "🔬", active: true },
+                  { name: "English", icon: "📖", active: true },
+                  { name: "Arabic", icon: "🕌", active: true },
+                  { name: "History", icon: "🏛️", active: true },
+                  { name: "Geography", icon: "🌍", active: false },
+                  { name: "Art", icon: "🎨", active: false },
+                ].map((s) => (
+                  <div key={s.name} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm"
+                    style={{ background: s.active ? "#F5F3FF" : "#F1F5F9", color: s.active ? "#7C3AED" : "#94A3B8", border: s.active ? "1px solid #DDD6FE" : "1px solid #E2E8F0" }}>
+                    <span>{s.icon}</span>
+                    <span className="font-medium">{s.name}</span>
+                  </div>
+                ))}
               </div>
+              <button className="mt-3 text-xs font-semibold" style={{ color: "#7C3AED" }}>
+                <BookOpen className="w-3.5 h-3.5 inline mr-1" /> Update Subjects
+              </button>
             </div>
           </div>
 
-          {/* AI Insights */}
+          <div className="bg-white rounded-3xl p-6 shadow-sm border-2 mb-6" style={{ borderColor: "#DDD6FE" }}>
+            <div className="flex items-center gap-2 mb-4">
+              <Link2 className="w-5 h-5" style={{ color: "#7C3AED" }} />
+              <h3 className="text-sm font-bold" style={{ color: "#0F172A" }}>Parent Connection</h3>
+            </div>
+
+            <div className="flex items-center gap-4 p-4 rounded-2xl" style={{ background: "#F5F3FF" }}>
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-bold text-white" style={{ background: "linear-gradient(135deg, #7C3AED, #A855F7)" }}>
+                MH
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold" style={{ color: "#0F172A" }}>Mohammed Hassan</p>
+                <p className="text-xs" style={{ color: "#64748B" }}>Parent Account • Connected since Sep 2024</p>
+                <div className="flex items-center gap-1 mt-1">
+                  <Shield className="w-3 h-3" style={{ color: "#22C55E" }} />
+                  <span className="text-xs font-medium" style={{ color: "#22C55E" }}>Verified & Active</span>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <button className="px-4 py-2 rounded-xl text-sm font-medium" style={{ background: "#F5F3FF", color: "#7C3AED", border: "1px solid #DDD6FE" }}>
+                  Manage
+                </button>
+                <button className="px-4 py-2 rounded-xl text-sm font-medium" style={{ background: "#FEF2F2", color: "#EF4444" }}>
+                  Unlink
+                </button>
+              </div>
+            </div>
+
+            <p className="text-xs mt-3" style={{ color: "#64748B" }}>
+              Your parent can view your study progress, quiz scores, and learning recommendations.
+            </p>
+          </div>
+
           <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-bold" style={{ color: "#0F172A" }}>AI Insights</h2>
-              <span className="text-xs px-2 py-1 rounded-full font-medium" style={{ background: "#EEF4FF", color: "#2E7BFF" }}>This week</span>
+            <div className="flex items-center gap-2 mb-4">
+              <Bell className="w-5 h-5" style={{ color: "#7C3AED" }} />
+              <h3 className="text-sm font-bold" style={{ color: "#0F172A" }}>Notifications</h3>
             </div>
             <div className="space-y-3">
-              {insights.map((insight, i) => (
-                <div
-                  key={i}
-                  className="p-4 rounded-2xl"
-                  style={{ background: insight.type === "positive" ? "#F0FDF4" : "#FFFBEB", border: `1.5px solid ${insight.type === "positive" ? "#BBF7D0" : "#FDE68A"}` }}
-                >
-                  <div className="flex items-start gap-2">
-                    <span className="text-lg flex-shrink-0">{insight.icon}</span>
-                    <div>
-                      <p className="text-xs font-semibold mb-1" style={{ color: insight.type === "positive" ? "#15803D" : "#D97706" }}>{insight.title}</p>
-                      <p className="text-xs" style={{ color: "#64748B" }}>{insight.body}</p>
-                    </div>
+              {[
+                { label: "Study Reminders", desc: "Daily reminder to study", on: true },
+                { label: "Quiz Results", desc: "Notify when quiz is graded", on: true },
+                { label: "Community Replies", desc: "When someone answers your question", on: true },
+                { label: "AI Recommendations", desc: "Suggested lessons from AI tutor", on: true },
+                { label: "Leaderboard Updates", desc: "Ranking changes", on: false },
+                { label: "Parent Updates", desc: "When parent views progress", on: false },
+              ].map((notif) => (
+                <div key={notif.label} className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50">
+                  <div>
+                    <p className="text-sm font-medium" style={{ color: "#0F172A" }}>{notif.label}</p>
+                    <p className="text-xs" style={{ color: "#94A3B8" }}>{notif.desc}</p>
+                  </div>
+                  <div className="w-11 h-6 rounded-full flex items-center cursor-pointer px-0.5"
+                    style={{ background: notif.on ? "#7C3AED" : "#E2E8F0", justifyContent: notif.on ? "flex-end" : "flex-start" }}>
+                    <div className="w-5 h-5 rounded-full bg-white shadow-sm" />
                   </div>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
 
-        {/* Recent Sessions */}
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold" style={{ color: "#0F172A" }}>Recent Study Sessions</h2>
-            <button className="text-sm font-medium" style={{ color: "#2E7BFF" }}>View all sessions</button>
-          </div>
-          <div className="space-y-3">
-            {sessions.map((session, i) => (
-              <div key={i} className="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 cursor-pointer transition-colors">
-                <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-xl bg-slate-50 flex-shrink-0">
-                  {session.subject === "Math" ? "📐" : session.subject === "English" ? "📖" : "🔬"}
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <p className="text-sm font-semibold" style={{ color: "#0F172A" }}>{session.topics}</p>
-                    <span className="text-xs font-bold" style={{ color: session.score >= 85 ? "#22C55E" : session.score >= 70 ? "#F59E0B" : "#EF4444" }}>
-                      {session.score}%
-                    </span>
+            <div className="mt-5 pt-5 border-t border-slate-100">
+              <div className="flex items-center justify-between p-3 rounded-xl" style={{ background: "#F8FAFC" }}>
+                <div className="flex items-center gap-3">
+                  <Globe className="w-4 h-4" style={{ color: "#64748B" }} />
+                  <div>
+                    <p className="text-sm font-medium" style={{ color: "#0F172A" }}>App Language</p>
+                    <p className="text-xs" style={{ color: "#94A3B8" }}>English</p>
                   </div>
-                  <p className="text-xs" style={{ color: "#64748B" }}>{session.subject} • {session.duration} • {session.date}</p>
                 </div>
-                <ChevronRight className="w-4 h-4 flex-shrink-0" style={{ color: "#64748B" }} />
+                <ChevronRight className="w-4 h-4" style={{ color: "#94A3B8" }} />
               </div>
-            ))}
+              <div className="flex items-center justify-between p-3 rounded-xl mt-2" style={{ background: "#F8FAFC" }}>
+                <div className="flex items-center gap-3">
+                  <Sun className="w-4 h-4" style={{ color: "#F59E0B" }} />
+                  <div>
+                    <p className="text-sm font-medium" style={{ color: "#0F172A" }}>Theme</p>
+                    <p className="text-xs" style={{ color: "#94A3B8" }}>Light Mode</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1 px-2 py-1 rounded-lg" style={{ background: "#E2E8F0" }}>
+                  <Sun className="w-3 h-3" style={{ color: "#F59E0B" }} />
+                  <span className="text-xs font-medium" style={{ color: "#64748B" }}>/</span>
+                  <Moon className="w-3 h-3" style={{ color: "#94A3B8" }} />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
