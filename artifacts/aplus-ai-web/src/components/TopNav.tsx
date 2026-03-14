@@ -16,13 +16,9 @@ export function TopNav() {
 
   return (
     <nav className="hidden lg:grid grid-cols-[auto_1fr_auto] items-center px-6 py-2.5 bg-card border-b border-border/60 shrink-0 z-50 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-      <Link href="/" className="flex items-center gap-2.5 group cursor-pointer shrink-0">
-        <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-all group-hover:scale-105">
-          <img src={`${import.meta.env.BASE_URL}images/aplus-logo.png`} alt="A+ AI" className="w-full h-full object-cover" />
-        </div>
-        <div>
-          <h1 className="font-display font-bold text-lg text-primary tracking-tight leading-tight">A+ AI</h1>
-          <p className="text-[10px] text-muted-foreground font-medium tracking-wide leading-none">Smart Learning</p>
+      <Link href="/" className="flex items-center group cursor-pointer shrink-0">
+        <div className="relative h-11 group-hover:scale-105 transition-transform">
+          <img src={`${import.meta.env.BASE_URL}images/aplus-logo.png`} alt="A+ AI" className="h-full w-auto object-contain" />
         </div>
       </Link>
 
