@@ -15,7 +15,7 @@ export function TopNav() {
   const [location] = useLocation();
 
   return (
-    <nav className="hidden lg:flex items-center justify-between px-6 py-2.5 bg-card border-b border-border/60 shrink-0 z-50 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+    <nav className="hidden lg:grid grid-cols-[auto_1fr_auto] items-center px-6 py-2.5 bg-card border-b border-border/60 shrink-0 z-50 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
       <Link href="/" className="flex items-center gap-2.5 group cursor-pointer shrink-0">
         <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-all group-hover:scale-105">
           <img src={`${import.meta.env.BASE_URL}images/aplus-logo.png`} alt="A+ AI" className="w-full h-full object-cover" />
@@ -26,7 +26,7 @@ export function TopNav() {
         </div>
       </Link>
 
-      <div className="flex items-center gap-1 bg-muted/40 rounded-2xl p-1">
+      <div className="flex items-center justify-center gap-1 bg-muted/40 rounded-2xl p-1 mx-4">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = location === item.path || (item.path !== "/" && location.startsWith(item.path));
