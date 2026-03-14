@@ -1,0 +1,155 @@
+Implement a hybrid AI tutoring system for the A+ Live Tutor platform.
+
+The tutor must respond instantly while simultaneously retrieving lesson context from the database.
+
+This is called a Hybrid Streaming RAG architecture.
+
+---
+
+SYSTEM FLOW
+
+When a student asks a question:
+
+Step 1
+Receive question from frontend.
+
+Step 2
+Immediately generate a short conversational response using Gemini.
+
+Example:
+
+"That's a great question. Let me explain it to you."
+
+Step 3
+While speaking the introduction, start a background search in the lesson knowledge database.
+
+Search:
+
+lesson transcripts
+lesson titles
+lesson topics
+lesson sections
+
+Step 4
+Retrieve the most relevant lesson segments.
+
+Step 5
+Send the following to Gemini:
+
+student question
+retrieved lesson context
+student grade
+subject
+
+Step 6
+Generate a full explanation grounded in lesson content.
+
+Step 7
+Return:
+
+AI explanation
+suggested lesson clip
+diagram instructions
+
+---
+
+IMPLEMENTATION DETAILS
+
+Create a service:
+
+services/hybridTutorService.ts
+
+Functions required:
+
+startTutorResponse(question, studentId)
+
+searchLessonContext(question)
+
+generateGroundedAnswer(question, context)
+
+---
+
+STREAMING RESPONSE
+
+The tutor must stream responses to the frontend.
+
+Example response flow:
+
+AI: "Good question..."
+
+(backend continues searching database)
+
+AI: "To understand this concept..."
+
+(lesson context injected)
+
+AI: "In the fractions lesson we learned..."
+
+---
+
+LESSON SEARCH SYSTEM
+
+Use semantic search on lesson transcripts.
+
+Steps:
+
+convert question to embedding
+
+compare against lesson embeddings
+
+retrieve top 3 relevant segments
+
+---
+
+LESSON CLIP SUGGESTION
+
+Return:
+
+lesson_id
+lesson_title
+timestamp_start
+timestamp_end
+
+---
+
+AI RESPONSE FORMAT
+
+Return the following JSON:
+
+{
+"intro": "Great question...",
+"explanation": "...",
+"diagram": "...",
+"lesson_clip": {
+"lesson_id": "...",
+"timestamp": 185
+}
+}
+
+---
+
+FRONTEND BEHAVIOR
+
+Frontend must show:
+
+AI avatar speaking
+
+streamed text response
+
+diagram placeholder
+
+lesson clip card
+
+---
+
+PERFORMANCE
+
+Cache lesson embeddings in memory.
+
+Use streaming responses to reduce perceived latency.
+
+---
+
+GOAL
+
+Students must feel like the tutor is thinking and explaining in real time.
