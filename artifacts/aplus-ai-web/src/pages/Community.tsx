@@ -56,17 +56,17 @@ export default function Community() {
       <div className="max-w-7xl mx-auto pb-12">
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-card rounded-[2rem] p-6 shadow-sm border border-border/60">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0 bg-gradient-to-br from-primary to-secondary shadow-md">AH</div>
+            <div className="bg-card rounded-2xl lg:rounded-[2rem] p-4 lg:p-6 shadow-sm border border-border/60">
+              <div className="flex items-center gap-3 lg:gap-4 mb-4">
+                <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0 bg-gradient-to-br from-primary to-secondary shadow-md">AH</div>
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 border-2 rounded-2xl px-5 py-3.5 border-border focus-within:border-primary/50 focus-within:ring-4 ring-primary/10 transition-all">
-                    <MessageSquare className="w-5 h-5 text-muted-foreground shrink-0" />
-                    <input type="text" placeholder="Ask a question to the community..." className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground" />
+                  <div className="flex items-center gap-2 border-2 rounded-2xl px-4 py-3 lg:px-5 lg:py-3.5 border-border focus-within:border-primary/50 focus-within:ring-4 ring-primary/10 transition-all">
+                    <MessageSquare className="w-5 h-5 text-muted-foreground shrink-0 hidden sm:block" />
+                    <input type="text" placeholder="Ask a question..." className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground" />
                   </div>
                 </div>
-                <button className="px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2 shrink-0">
-                  <Send className="w-4 h-4" /> Post
+                <button className="p-3 lg:px-6 lg:py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2 shrink-0">
+                  <Send className="w-4 h-4" /> <span className="hidden lg:inline">Post</span>
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -93,7 +93,7 @@ export default function Community() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: qi * 0.1 }}
-                className="bg-card rounded-[2rem] p-7 shadow-sm border border-border/60 hover:shadow-md transition-shadow"
+                className="bg-card rounded-2xl lg:rounded-[2rem] p-5 lg:p-7 shadow-sm border border-border/60 hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start gap-4 mb-5">
                   <div className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0 bg-gradient-to-br from-primary to-secondary shadow-md ring-2 ring-background">

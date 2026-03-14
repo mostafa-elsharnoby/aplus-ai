@@ -41,7 +41,7 @@ export default function TutorHelper() {
     <Layout noScroll>
       <div className="flex flex-col h-full bg-background relative">
         {/* Header */}
-        <header className="flex items-center justify-between px-8 py-5 bg-card/80 backdrop-blur-xl border-b border-border/60 shrink-0 z-10 shadow-sm">
+        <header className="flex items-center justify-between px-4 py-3 lg:px-8 lg:py-5 bg-card/80 backdrop-blur-xl border-b border-border/60 shrink-0 z-10 shadow-sm">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 bg-green-50 text-green-700 px-3 py-1.5 rounded-full border border-green-200 shadow-sm">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_#4ade80]" />
@@ -65,7 +65,7 @@ export default function TutorHelper() {
           <div className="flex-1 flex flex-col relative">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.05),transparent_50%)] pointer-events-none" />
             
-            <div className="flex-1 overflow-y-auto custom-scrollbar p-8 space-y-8 flex flex-col pb-32">
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-4 lg:p-8 space-y-6 lg:space-y-8 flex flex-col pb-48 lg:pb-32">
               {/* AI Avatar Header */}
               <div className="flex flex-col items-center justify-center mb-6 relative">
                 <div className="relative">
@@ -161,18 +161,18 @@ export default function TutorHelper() {
             </div>
 
             {/* Bottom Controls */}
-            <div className="absolute bottom-0 left-0 right-0 bg-background/80 backdrop-blur-2xl border-t border-border/60 p-6 z-20">
-              <div className="max-w-3xl mx-auto flex items-center justify-between gap-4">
-                <div className="flex gap-3">
-                  <button className="flex items-center justify-center w-14 h-14 rounded-2xl bg-card border-2 border-border hover:border-primary/50 hover:bg-accent text-muted-foreground hover:text-primary transition-all shadow-sm group" title="Scan problem">
-                    <Camera className="w-6 h-6 group-hover:scale-110 transition-transform" />
+            <div className="absolute bottom-0 left-0 right-0 bg-background/80 backdrop-blur-2xl border-t border-border/60 p-4 pb-20 lg:p-6 lg:pb-6 z-20">
+              <div className="max-w-3xl mx-auto flex items-center justify-between gap-2 lg:gap-4">
+                <div className="flex gap-2 lg:gap-3">
+                  <button className="flex items-center justify-center w-11 h-11 lg:w-14 lg:h-14 rounded-2xl bg-card border-2 border-border hover:border-primary/50 hover:bg-accent text-muted-foreground hover:text-primary transition-all shadow-sm group" title="Scan problem">
+                    <Camera className="w-5 h-5 lg:w-6 lg:h-6 group-hover:scale-110 transition-transform" />
                   </button>
-                  <button className="flex items-center justify-center w-14 h-14 rounded-2xl bg-card border-2 border-border hover:border-amber-500/50 hover:bg-amber-50 text-muted-foreground hover:text-amber-500 transition-all shadow-sm group" title="Get a hint">
-                    <Lightbulb className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                  <button className="flex items-center justify-center w-11 h-11 lg:w-14 lg:h-14 rounded-2xl bg-card border-2 border-border hover:border-amber-500/50 hover:bg-amber-50 text-muted-foreground hover:text-amber-500 transition-all shadow-sm group" title="Get a hint">
+                    <Lightbulb className="w-5 h-5 lg:w-6 lg:h-6 group-hover:scale-110 transition-transform" />
                   </button>
                 </div>
 
-                <div className="flex flex-col items-center -mt-8 relative z-30">
+                <div className="flex flex-col items-center -mt-6 lg:-mt-8 relative z-30">
                   <motion.button 
                     onMouseDown={handleMicTap}
                     onMouseUp={handleMicRelease}
@@ -182,33 +182,32 @@ export default function TutorHelper() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className={cn(
-                      "w-20 h-20 rounded-full shadow-2xl flex items-center justify-center transition-colors duration-300 relative",
+                      "w-16 h-16 lg:w-20 lg:h-20 rounded-full shadow-2xl flex items-center justify-center transition-colors duration-300 relative",
                       isListening ? "bg-red-500 shadow-red-500/50" : "bg-gradient-to-br from-primary to-secondary shadow-primary/40"
                     )}
                   >
-                    {isListening ? <Pause className="w-8 h-8 text-white fill-white" /> : <Mic className="w-8 h-8 text-white" />}
+                    {isListening ? <Pause className="w-7 h-7 lg:w-8 lg:h-8 text-white fill-white" /> : <Mic className="w-7 h-7 lg:w-8 lg:h-8 text-white" />}
                     <div className="absolute inset-0 rounded-full border-4 border-white/20" />
                     {isListening && <div className="absolute inset-0 rounded-full border-4 border-red-500 opacity-50 animate-ping" />}
                   </motion.button>
-                  <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mt-3 bg-muted px-3 py-1 rounded-full">
+                  <span className="text-[10px] lg:text-[11px] font-bold text-muted-foreground uppercase tracking-wider mt-2 lg:mt-3 bg-muted px-3 py-1 rounded-full">
                     {isListening ? "Release to Send" : "Hold to Speak"}
                   </span>
                 </div>
 
-                <div className="flex gap-3">
-                  <button className="flex items-center justify-center w-14 h-14 rounded-2xl bg-card border-2 border-border hover:border-primary/50 hover:bg-accent text-muted-foreground hover:text-primary transition-all shadow-sm group" title="Repeat last phrase">
-                    <RotateCcw className="w-6 h-6 group-hover:-rotate-45 transition-transform" />
+                <div className="flex gap-2 lg:gap-3">
+                  <button className="flex items-center justify-center w-11 h-11 lg:w-14 lg:h-14 rounded-2xl bg-card border-2 border-border hover:border-primary/50 hover:bg-accent text-muted-foreground hover:text-primary transition-all shadow-sm group" title="Repeat last phrase">
+                    <RotateCcw className="w-5 h-5 lg:w-6 lg:h-6 group-hover:-rotate-45 transition-transform" />
                   </button>
-                  <button className="flex items-center justify-center w-14 h-14 rounded-2xl bg-card border-2 border-border hover:border-primary/50 hover:bg-accent text-muted-foreground hover:text-primary transition-all shadow-sm group" title="Explain differently">
-                    <Volume2 className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                  <button className="flex items-center justify-center w-11 h-11 lg:w-14 lg:h-14 rounded-2xl bg-card border-2 border-border hover:border-primary/50 hover:bg-accent text-muted-foreground hover:text-primary transition-all shadow-sm group" title="Explain differently">
+                    <Volume2 className="w-5 h-5 lg:w-6 lg:h-6 group-hover:scale-110 transition-transform" />
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Sidebar (Tools) */}
-          <div className="w-[360px] border-l border-border bg-card flex flex-col shrink-0 shadow-[-4px_0_24px_rgba(0,0,0,0.02)] z-10">
+          <div className="hidden lg:flex w-[360px] border-l border-border bg-card flex-col shrink-0 shadow-[-4px_0_24px_rgba(0,0,0,0.02)] z-10">
             <div className="p-6 border-b border-border/50 bg-background/50">
               <h3 className="text-lg font-display font-bold text-foreground flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-amber-500" />

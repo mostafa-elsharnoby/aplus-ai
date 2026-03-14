@@ -67,9 +67,9 @@ export default function QuestionBank() {
         </motion.div>
       }
     >
-      <div className="space-y-8 max-w-5xl mx-auto">
-        <div className="space-y-6">
-          <div className="flex flex-wrap gap-3">
+      <div className="space-y-6 lg:space-y-8 max-w-5xl mx-auto">
+        <div className="space-y-4 lg:space-y-6">
+          <div className="flex gap-3 overflow-x-auto pb-1 -mx-1 px-1 no-scrollbar">
             {subjects.map((subj) => {
               const isActive = activeSubject === subj.name;
               return (
@@ -79,7 +79,7 @@ export default function QuestionBank() {
                   key={subj.name} 
                   onClick={() => setActiveSubject(subj.name)}
                   className={cn(
-                    "flex items-center gap-2.5 px-5 py-3 rounded-2xl cursor-pointer transition-all duration-300 font-bold shadow-sm",
+                    "flex items-center gap-2.5 px-5 py-3 rounded-2xl cursor-pointer transition-all duration-300 font-bold shadow-sm shrink-0",
                     isActive 
                       ? "bg-gradient-to-br from-primary to-secondary text-white shadow-primary/25 ring-2 ring-primary/20 ring-offset-2 ring-offset-background" 
                       : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground border border-border"
@@ -92,7 +92,7 @@ export default function QuestionBank() {
             })}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
             {topics.map((topic) => {
               const isActive = activeTopic === topic.name;
               return (
@@ -100,7 +100,7 @@ export default function QuestionBank() {
                   key={topic.name} 
                   onClick={() => setActiveTopic(topic.name)}
                   className={cn(
-                    "px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200",
+                    "px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 shrink-0 whitespace-nowrap",
                     isActive 
                       ? "bg-primary/10 text-primary border border-primary/20" 
                       : "bg-transparent text-muted-foreground hover:bg-muted border border-transparent"
@@ -143,9 +143,9 @@ export default function QuestionBank() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="bg-card rounded-[2rem] p-8 shadow-sm border border-border/60"
+              className="bg-card rounded-2xl lg:rounded-[2rem] p-5 lg:p-8 shadow-sm border border-border/60"
             >
-              <div className="flex items-center gap-3 mb-6">
+              <div className="flex items-center gap-3 mb-4 lg:mb-6">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-accent text-primary shadow-sm">
                   <CheckCircle className="w-5 h-5" />
                 </div>
@@ -155,7 +155,7 @@ export default function QuestionBank() {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-muted/40 border border-border/50">
+              <div className="p-4 lg:p-6 rounded-2xl bg-muted/40 border border-border/50">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-primary/10 text-primary uppercase tracking-wider">Q1</span>
                   <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{activeTopic}</span>
@@ -231,9 +231,9 @@ export default function QuestionBank() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="bg-card rounded-[2rem] p-8 shadow-sm border border-border/60"
+              className="bg-card rounded-2xl lg:rounded-[2rem] p-5 lg:p-8 shadow-sm border border-border/60"
             >
-              <div className="flex items-center gap-3 mb-6">
+              <div className="flex items-center gap-3 mb-4 lg:mb-6">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-50 text-blue-500 shadow-sm">
                   <Edit3 className="w-5 h-5" />
                 </div>
@@ -303,9 +303,9 @@ export default function QuestionBank() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="bg-card rounded-[2rem] p-8 shadow-sm border border-border/60"
+              className="bg-card rounded-2xl lg:rounded-[2rem] p-5 lg:p-8 shadow-sm border border-border/60"
             >
-              <div className="flex items-center gap-3 mb-6">
+              <div className="flex items-center gap-3 mb-4 lg:mb-6">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-50 text-amber-500 shadow-sm">
                   <Camera className="w-5 h-5" />
                 </div>

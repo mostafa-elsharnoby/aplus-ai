@@ -24,16 +24,16 @@ export default function Profile() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-card rounded-[2rem] p-8 shadow-sm border border-border/60"
+          className="bg-card rounded-2xl lg:rounded-[2rem] p-5 lg:p-8 shadow-sm border border-border/60"
         >
-          <div className="flex items-center gap-6 mb-8">
-            <div className="w-24 h-24 rounded-3xl flex items-center justify-center text-3xl font-bold text-white bg-gradient-to-br from-primary to-secondary shadow-xl shadow-primary/20 ring-4 ring-background shrink-0">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mb-8">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl flex items-center justify-center text-2xl sm:text-3xl font-bold text-white bg-gradient-to-br from-primary to-secondary shadow-xl shadow-primary/20 ring-4 ring-background shrink-0">
               AH
             </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="text-2xl font-bold text-foreground">Ahmed Hassan</h2>
+            <div className="flex-1 min-w-0 text-center sm:text-left">
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground">Ahmed Hassan</h2>
               <p className="text-sm text-muted-foreground font-medium mt-1">Student Account • Member since Sep 2024</p>
-              <div className="flex items-center gap-2 mt-3 flex-wrap">
+              <div className="flex items-center gap-2 mt-3 flex-wrap justify-center sm:justify-start">
                 <span className="text-xs px-3 py-1.5 rounded-full font-bold bg-accent text-primary border border-primary/20">Grade 8</span>
                 <span className="text-xs px-3 py-1.5 rounded-full font-bold bg-green-50 text-green-600 border border-green-100">Level 14</span>
                 <span className="text-xs px-3 py-1.5 rounded-full font-bold bg-amber-50 text-amber-600 border border-amber-100">2,840 XP</span>
@@ -139,19 +139,21 @@ export default function Profile() {
             <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Parent Connection</h3>
           </div>
 
-          <div className="flex items-center gap-5 p-5 rounded-2xl bg-accent border border-primary/10">
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-lg font-bold text-white bg-gradient-to-br from-primary to-secondary shadow-lg ring-4 ring-background shrink-0">
-              MH
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-base font-bold text-foreground">Mohammed Hassan</p>
-              <p className="text-xs text-muted-foreground font-medium">Parent Account • Connected since Sep 2024</p>
-              <div className="flex items-center gap-1.5 mt-2">
-                <Shield className="w-4 h-4 text-green-500" />
-                <span className="text-xs font-bold text-green-600">Verified & Active</span>
+          <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5 p-5 rounded-2xl bg-accent border border-primary/10">
+            <div className="flex items-center gap-4 flex-1 min-w-0">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-lg font-bold text-white bg-gradient-to-br from-primary to-secondary shadow-lg ring-4 ring-background shrink-0">
+                MH
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-base font-bold text-foreground">Mohammed Hassan</p>
+                <p className="text-xs text-muted-foreground font-medium">Parent Account • Connected since Sep 2024</p>
+                <div className="flex items-center gap-1.5 mt-2">
+                  <Shield className="w-4 h-4 text-green-500" />
+                  <span className="text-xs font-bold text-green-600">Verified & Active</span>
+                </div>
               </div>
             </div>
-            <div className="flex gap-2 shrink-0">
+            <div className="flex gap-2 shrink-0 self-end sm:self-center">
               <button className="px-4 py-2.5 rounded-xl text-sm font-bold text-primary bg-card border border-primary/20 hover:bg-primary/10 transition-colors">
                 Manage
               </button>

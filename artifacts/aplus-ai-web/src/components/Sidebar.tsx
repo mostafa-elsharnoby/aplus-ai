@@ -34,7 +34,7 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "h-screen bg-card border-r border-border flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] sticky top-0 shrink-0 z-50 transition-all duration-300 ease-in-out",
+        "h-screen bg-card border-r border-border hidden lg:flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] sticky top-0 shrink-0 z-50 transition-all duration-300 ease-in-out",
         collapsed ? "w-[64px]" : "w-[280px]"
       )}
     >

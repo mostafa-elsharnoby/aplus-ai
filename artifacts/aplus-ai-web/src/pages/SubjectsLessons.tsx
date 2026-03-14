@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
-import { BookOpen, Play, ChevronDown, Volume2, Bookmark, Clock, CheckCircle, ChevronRight, HelpCircle, Zap, MessageSquare } from "lucide-react";
+import { BookOpen, Play, ChevronDown, Volume2, Bookmark, Clock, CheckCircle, ChevronRight, HelpCircle, Zap, MessageSquare, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -197,6 +197,7 @@ export default function SubjectsLessons() {
   const [activeSubject, setActiveSubject] = useState("Math");
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({ "Section 1: Fractions": true });
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [showDetail, setShowDetail] = useState(false);
   const { toast } = useToast();
 
   const sections = subjectSections[activeSubject] || [];
@@ -211,6 +212,7 @@ export default function SubjectsLessons() {
   const handleSubjectClick = (name: string) => {
     setActiveSubject(name);
     setSelectedAnswer(null);
+    setShowDetail(true);
     const firstSection = subjectSections[name]?.[0]?.title;
     setExpandedSections(firstSection ? { [firstSection]: true } : {});
   };
@@ -221,8 +223,11 @@ export default function SubjectsLessons() {
 
   return (
     <Layout title="Subjects & Lessons" subtitle="Choose a subject to start learning" noScroll>
-      <div className="flex h-full overflow-hidden">
-        <div className="w-[400px] border-r border-border/60 bg-card/50 flex flex-col h-full overflow-y-auto custom-scrollbar shadow-[4px_0_24px_rgba(0,0,0,0.01)] shrink-0">
+      <div className="flex h-full overflow-hidden relative">
+        <div className={cn(
+          "lg:w-[400px] lg:border-r border-border/60 bg-card/50 flex flex-col h-full overflow-y-auto custom-scrollbar shadow-[4px_0_24px_rgba(0,0,0,0.01)] lg:shrink-0",
+          showDetail ? "hidden lg:flex" : "w-full pb-16 lg:pb-0"
+        )}>
           <div className="p-6 space-y-3">
             {subjects.map((subj) => {
               const isActive = activeSubject === subj.name;
@@ -322,7 +327,16 @@ export default function SubjectsLessons() {
           </div>
         </div>
 
-        <div className="flex-1 p-8 overflow-y-auto custom-scrollbar space-y-6 pb-24">
+        <div className={cn(
+          "flex-1 p-4 lg:p-8 overflow-y-auto custom-scrollbar space-y-6 pb-24 lg:pb-24",
+          showDetail ? "block" : "hidden lg:block"
+        )}>
+          <button
+            onClick={() => setShowDetail(false)}
+            className="lg:hidden flex items-center gap-2 text-sm font-bold text-primary mb-2"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to Subjects
+          </button>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSubject}
