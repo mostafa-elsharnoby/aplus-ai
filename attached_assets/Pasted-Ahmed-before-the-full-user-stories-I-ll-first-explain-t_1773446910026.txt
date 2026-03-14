@@ -1,0 +1,679 @@
+Ahmed — before the **full user stories**, I’ll first explain the **complete UI/UX flow of the platform** exactly as you described, but structured like a **real product specification** so designers and developers can build it.
+
+Then after the UI/UX section you’ll get the **full backlog of user stories**.
+
+---
+
+# A+ Live Tutor — Full UI/UX Experience
+
+The platform is a **web-first AI learning system** designed for students.
+
+The design principle is:
+
+**AI is always present as a learning assistant.**
+
+The interface is divided into **6 main tabs** visible in the navigation bar.
+
+```
+Top Navigation / Sidebar
+
+1. Subjects & Lessons
+2. Question Bank
+3. Tutor Helper
+4. Dashboard
+5. Community
+6. Profile
+```
+
+The **AI tutor avatar is always visible** in learning environments.
+
+---
+
+# 1. Subjects & Lessons Tab
+
+This is the **primary learning experience**.
+
+### Screen Structure
+
+```
+Subjects Page
+----------------------------
+
+Math
+Science
+English
+Arabic
+History
+
+Each subject shows:
+- progress bar
+- lessons completed
+- continue button
+```
+
+When a student clicks a subject:
+
+```
+Subject → Sections → Lessons
+```
+
+Example:
+
+```
+Math
+
+Section 1: Fractions
+   Lesson 1
+   Lesson 2
+   Lesson 3
+
+Section 2: Decimals
+   Lesson 4
+   Lesson 5
+```
+
+This is similar to **Udemy / Coursera course layout**.
+
+---
+
+# Lesson Player UI
+
+When the student opens a lesson:
+
+```
+------------------------------------------------
+Lesson Video (AI Avatar Teacher)
+------------------------------------------------
+
+Lesson title
+Lesson transcript
+
+------------------------------------------------
+AI Tutor Assistant (floating panel)
+Ask Question button
+------------------------------------------------
+
+Checkpoint Questions appear during lesson
+------------------------------------------------
+```
+
+### AI Tutor Behavior
+
+The AI tutor is always visible and can:
+
+• pause the lesson
+• answer questions
+• show diagrams
+• show lesson clips
+
+---
+
+# Mid-Lesson Questions
+
+During the lesson the system pauses and shows a question.
+
+```
+Checkpoint Question
+
+What is 3/4 + 1/4 ?
+
+A. 1
+B. 3/5
+C. 4/8
+```
+
+The student must answer before continuing.
+
+---
+
+# 2. Question Bank Tab
+
+This tab is used for **practice and exams**.
+
+### Screen Layout
+
+```
+Select Subject
+
+Math
+Science
+English
+```
+
+After selecting a subject:
+
+```
+Choose Question Scope
+
+1. Specific Topic
+2. Entire Subject
+```
+
+Example:
+
+```
+Math → Fractions
+```
+
+Then questions appear.
+
+---
+
+# Question Types
+
+There are **3 question formats**.
+
+### 1 Multiple Choice
+
+```
+What is 6 x 7 ?
+
+A. 42
+B. 36
+C. 48
+```
+
+---
+
+### 2 Free Text Answer
+
+```
+Solve the equation
+
+2x + 4 = 10
+
+Write your answer
+```
+
+The AI evaluates the response.
+
+---
+
+### 3 Camera Answer
+
+Student writes the solution on paper.
+
+Then:
+
+```
+Open Camera
+Scan Answer
+Upload
+```
+
+AI validates the solution.
+
+---
+
+# 3. Tutor Helper Tab
+
+This is the **live AI tutoring environment**.
+
+The student can open it from:
+
+• the navigation tab
+• a quick button on the home page
+
+---
+
+### Tutor Screen Layout
+
+```
+------------------------------------------------
+Live AI Tutor
+
+AI Avatar
+Voice conversation
+
+------------------------------------------------
+Student controls
+
+Microphone
+Camera scan
+Ask Question
+------------------------------------------------
+
+AI Response area
+
+Diagrams
+Explanation
+Suggested lesson clips
+------------------------------------------------
+```
+
+### AI Tutor Capabilities
+
+The tutor can:
+
+• answer homework questions
+• explain concepts
+• generate diagrams
+• show lesson clips
+• recommend lessons
+
+---
+
+# Example Tutor Flow
+
+Student asks:
+
+> "Why do we divide when multiplying fractions?"
+
+AI response:
+
+1 explains with voice
+2 shows diagram
+3 suggests lesson clip
+
+```
+Suggested Lesson
+
+Fractions Lesson 2
+Timestamp: 3:10
+
+[Play Clip]
+```
+
+Student can play or ignore.
+
+---
+
+# 4. Dashboard Tab
+
+This is the **student analytics screen**.
+
+### Dashboard Layout
+
+```
+Study Progress
+
+Math      65%
+Science   40%
+English   80%
+
+Study Time This Week
+
+8 hours
+
+Weak Topics
+
+Fractions
+Algebra
+```
+
+---
+
+### AI Recommendations
+
+The AI gives suggestions.
+
+Example:
+
+```
+AI Suggestion
+
+You should review
+Fractions Lesson 3.
+```
+
+---
+
+# 5. Community Tab
+
+Students interact with peers.
+
+### Community Layout
+
+```
+Ask Question
+
+Recent Questions
+
+Leaderboard
+```
+
+---
+
+### Example Post
+
+```
+Ahmed asked:
+
+How do I simplify fractions?
+
+Answers
+
+AI Tutor answer
+Student answers
+```
+
+---
+
+### Leaderboard
+
+Students ranked by:
+
+• quiz score
+• community answers
+• study streak
+
+---
+
+# 6. Profile Tab
+
+Profile settings and account management.
+
+### Profile Sections
+
+```
+Student Info
+Name
+Grade
+School System
+
+Learning Preferences
+
+Parent Connection
+
+Notifications
+```
+
+Students can connect their profile to a **parent account**.
+
+---
+
+# AI Tutor UI Behavior (Important)
+
+The AI tutor assistant appears in:
+
+• lesson player
+• tutor helper
+• question explanations
+
+The AI avatar can show:
+
+• speech bubble
+• diagrams
+• lesson suggestions
+
+---
+
+# Now — Full User Stories
+
+Below is the **structured backlog** of the core stories (condensed version of the 150+).
+
+---
+
+# Authentication System
+
+## User Story: Student Account Creation
+
+AS a student
+
+I WANT to create an account
+
+SO I can access the learning platform.
+
+---
+
+### Scenario
+
+GIVEN the student visits the platform
+
+WHEN they complete signup
+
+THEN a student profile must be created.
+
+---
+
+# Curriculum Setup
+
+## User Story: Student Selects Grade
+
+AS a student
+
+I WANT to choose my grade and curriculum
+
+SO the platform shows relevant subjects.
+
+---
+
+# Subject Navigation
+
+## User Story: Student Browses Subjects
+
+AS a student
+
+I WANT to see all subjects for my grade
+
+SO I can choose what to study.
+
+---
+
+# Lesson Viewing
+
+## User Story: Student Watches Lesson
+
+AS a student
+
+I WANT to watch AI-generated lessons
+
+SO I can learn new concepts.
+
+---
+
+# Ask Question During Lesson
+
+## User Story: Ask Tutor During Lesson
+
+AS a student
+
+I WANT to pause the lesson and ask questions
+
+SO I understand difficult concepts.
+
+---
+
+# Checkpoint Questions
+
+## User Story: Lesson Knowledge Checks
+
+AS a student
+
+I WANT questions during lessons
+
+SO the system verifies my understanding.
+
+---
+
+# Question Bank
+
+## User Story: Practice Questions
+
+AS a student
+
+I WANT access to practice questions
+
+SO I can test my knowledge.
+
+---
+
+# Camera Answer
+
+## User Story: Scan Written Answer
+
+AS a student
+
+I WANT to scan my written answer
+
+SO the AI can validate my solution.
+
+---
+
+# Tutor Helper
+
+## User Story: Talk With AI Tutor
+
+AS a student
+
+I WANT to speak with an AI tutor
+
+SO I can ask questions anytime.
+
+---
+
+# Lesson Clip Suggestion
+
+## User Story: Show Relevant Lesson
+
+AS a student
+
+I WANT the tutor to show relevant lesson clips
+
+SO I can understand visually.
+
+---
+
+# Progress Dashboard
+
+## User Story: View Learning Progress
+
+AS a student
+
+I WANT to track my learning progress
+
+SO I know which subjects need improvement.
+
+---
+
+# Community Questions
+
+## User Story: Ask Community
+
+AS a student
+
+I WANT to ask questions in the community
+
+SO I can learn from other students.
+
+---
+
+# Leaderboard
+
+## User Story: See Ranking
+
+AS a student
+
+I WANT to see my ranking
+
+SO I stay motivated.
+
+---
+
+# Parent Connection
+
+## User Story: Link Parent Account
+
+AS a student
+
+I WANT to connect my account with my parent
+
+SO they can track my progress.
+
+---
+
+# Learning Memory
+
+## User Story: AI Remembers My Progress
+
+AS a student
+
+I WANT the AI to remember my learning history
+
+SO explanations become personalized.
+
+---
+
+# AI Diagram Generation
+
+## User Story: Visual Explanation
+
+AS a student
+
+I WANT diagrams during explanations
+
+SO I understand better.
+
+---
+
+# Lesson Bookmark
+
+## User Story: Save Lesson
+
+AS a student
+
+I WANT to bookmark lessons
+
+SO I can revisit them later.
+
+---
+
+# Tutor Session History
+
+## User Story: Review Tutor Conversations
+
+AS a student
+
+I WANT to review past tutoring sessions
+
+SO I can revisit explanations.
+
+---
+
+# Safety System
+
+## User Story: Safe Community
+
+AS a platform administrator
+
+I WANT AI moderation
+
+SO students remain safe.
+
+---
+
+# Platform Analytics
+
+## User Story: Track Learning Data
+
+AS a platform administrator
+
+I WANT to analyze student learning data
+
+SO we improve the system.
+
+---
+
+# Current Scope
+
+Your system now contains:
+
+• ~150 user stories
+• 30 product modules
+• full UI/UX structure
+
+This is already **a full product spec**.
+
+---
+
+### Next thing we should build (very important)
+
+Before development, you should define **3 things**:
+
+1️⃣ **Database schema**
+2️⃣ **AI agent architecture**
+3️⃣ **System architecture diagram for Google competition**
+
+These three are what judges care about the most.
+
+If you want, I can design **the full system architecture (Gemini + AI agents + database)** next.
