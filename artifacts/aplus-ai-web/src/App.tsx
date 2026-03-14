@@ -8,6 +8,8 @@ import TutorHelper from "@/pages/TutorHelper";
 import Dashboard from "@/pages/Dashboard";
 import Community from "@/pages/Community";
 import Profile from "@/pages/Profile";
+import LandingPage from "@/pages/LandingPage";
+import CreateAccount from "@/pages/CreateAccount";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -15,6 +17,8 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
+      <Route path="/landing" component={LandingPage} />
+      <Route path="/signup" component={CreateAccount} />
       <Route path="/" component={SubjectsLessons} />
       <Route path="/questions" component={QuestionBank} />
       <Route path="/tutor" component={TutorHelper} />
